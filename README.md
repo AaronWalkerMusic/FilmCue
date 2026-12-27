@@ -23,7 +23,8 @@ from MIDI-file inspection alone.
 
 ## Quick start on Windows
 
-Use CPython 3.14 on Windows 11 for the currently verified environment.
+Use CPython 3.14 on Windows 11. Install FFmpeg and ensure `ffmpeg -version`
+works in PowerShell before generating the demo.
 
 ```powershell
 python -m venv .venv

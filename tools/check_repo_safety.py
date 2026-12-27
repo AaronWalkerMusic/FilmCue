@@ -10,14 +10,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 FORBIDDEN_SUFFIXES = {
     ".aif", ".aiff", ".cer", ".crt", ".dll", ".dmg", ".exe", ".filmcue",
-    ".flac", ".key", ".m4v", ".mov", ".mp3", ".mp4", ".msi", ".mxf",
-    ".p12", ".pem", ".pfx", ".pkg", ".pyd", ".snk", ".wav", ".zip",
+    ".flac", ".key", ".m4v", ".mid", ".midi", ".mov", ".mp3", ".mp4",
+    ".msi", ".mxf", ".p12", ".pem", ".pfx", ".pkg", ".ptx", ".pyd",
+    ".rpp", ".snk", ".wav", ".zip", ".als",
 }
-FORBIDDEN_PARTS = {".venv", ".pytest_cache", "__pycache__", "build", "dist", "evidence", "releases"}
+FORBIDDEN_PARTS = {".venv", ".venv-mac", ".pytest_cache", "__pycache__", "build", "dist", "mac-builds", "evidence", "releases"}
 TEXT_SUFFIXES = {".md", ".py", ".txt", ".json", ".yml", ".yaml", ".ini"}
 PRIVATE_TEXT = (
-    re.compile(r"(?i)[a-z]:\\users\\[^\\\s]+"),
-    re.compile(r"/(?:users|home)/[^/\s]+"),
+    re.compile(r"(?i)[a-z]:[/\\]+users[/\\]+[^/\\\s]+"),
+    re.compile(r"(?i)/(?:users|home)/[^/\s]+"),
     re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
     re.compile(r"\bgh[opusr]_[A-Za-z0-9_]{20,}\b"),
     re.compile(r"\bgithub_pat_[A-Za-z0-9_]{20,}\b"),
@@ -41,9 +42,17 @@ def findings(paths: list[Path]) -> list[str]:
             problems.append(f"forbidden tracked file type: {relative}")
         if FORBIDDEN_PARTS.intersection(relative.parts):
             problems.append(f"forbidden tracked directory: {relative}")
-        if path.suffix.lower() not in TEXT_SUFFIXES or not path.is_file():
+        if path.name.lower().startswith((".env", "credentials", "secrets")):
+            problems.append(f"forbidden tracked configuration: {relative}")
+        if path.suffix.lower() not in TEXT_SUFFIXES:
             continue
-        text = path.read_text("utf-8", errors="replace")
+        # Check the indexed blob. The worktree can differ from what Git will commit.
+        result = subprocess.run(
+            ["git", "-C", str(ROOT), "show", f":{relative.as_posix()}"],
+            check=True,
+            capture_output=True,
+        )
+        text = result.stdout.decode("utf-8", errors="replace")
         for pattern in PRIVATE_TEXT:
             if pattern.search(text):
                 problems.append(f"private path or secret pattern: {relative}")

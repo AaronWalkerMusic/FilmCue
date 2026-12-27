@@ -1,5 +1,8 @@
 # Film Cue — start developing on your Mac
 
+These instructions are for the separately prepared Mac developer ZIP. For a
+GitHub clone, follow the macOS setup in the repository's `BUILD.md`.
+
 This is Film Cue source, its original demo, and Mac setup/build tools. It is
 prepared from the Windows project; it is **not a tested Mac application binary**.
 Your first local run supplies the missing Mac validation.

@@ -10,9 +10,8 @@ between lines and no trailing newline.
 
 At repository preparation, all 35 application files matched the frozen 0.7.2
 source and the current working source byte for byte. Repository-only documentation,
-templates, safety checks, and the ordinary-clone test skip do not change this
-application baseline.
+templates, fixture generation, and test setup sit outside this application
+baseline.
 
-This identity record does not convert the private preview into a public release.
-Any application change must update the version and baseline as part of an
-explicitly reviewed release process.
+This digest records the original import. Record the version and source identity
+of each future release separately.

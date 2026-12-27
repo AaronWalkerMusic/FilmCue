@@ -12,6 +12,7 @@ venv/
 build/
 dist/
 releases/
+mac-builds/
 evidence/
 *.egg-info/
 *.exe
@@ -33,6 +34,11 @@ evidence/
 *.mp3
 *.flac
 *.filmcue
+*.mid
+*.midi
+*.ptx
+*.als
+*.rpp
 
 # Signing material, credentials, and local configuration
 *.pfx

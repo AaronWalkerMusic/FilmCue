@@ -17,7 +17,9 @@ def main():
     c=Marker(frame=144,label='Next required downbeat',priority='critical',target='downbeat',locked=True,mood='Joy',subtext='Relief')
     p=Project(title='Manual Overrides - hold the middle, fit both sides',frame_count=1440,
         source_start=86400,media_path=str(ROOT/'demo'/'arrival_24.mp4'),markers=[start,a,b,c],
-        constraints=Constraints(initial_bpm=120,meters=[(4,4)],tolerance_frames=F(1,10)))
+        # The 90 BPM lock ends at beat 7. The final beat needs 150 BPM to
+        # land on frame 144, so this example permits that 60 BPM jump.
+        constraints=Constraints(initial_bpm=120,max_jump=60,meters=[(4,4)],tolerance_frames=F(1,10)))
     p.manual_overrides=[ManualOverride(name='Four-four throughout',tempo_mode='auto',meter_mode='lock',meter=(4,4)),
         ManualOverride(name='Hold 90 between hits',bpm=F(90),start=MusicPosition(kind='hit',marker_id=a.id),end=MusicPosition(kind='hit',marker_id=b.id))]
     candidates=solve(p)

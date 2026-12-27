@@ -11,8 +11,8 @@ Verified baseline: Windows 11 x64 and CPython 3.14.5.
 
 ```powershell
 python -m venv .venv
-.venv\Scripts\python.exe -m pip install --upgrade pip
 .venv\Scripts\python.exe -m pip install -r requirements-lock.txt
+.venv\Scripts\python.exe -m pip check
 ```
 
 The lock file includes the runtime, test, and private-preview packaging tools.
@@ -30,9 +30,10 @@ No media or cue-project fixtures are tracked. Install FFmpeg on `PATH`, then run
 .venv\Scripts\python.exe tools\make_manual_demo.py
 ```
 
-The generators refuse to overwrite existing examples. Fixture origin and expected
-hashes are documented in `demo/PROVENANCE.md`. Do not substitute copyrighted or
-private footage in a pull request.
+Run the generators in a fresh clone. Keep your own work outside `demo/` because
+the generator can rewrite demo files. `demo/PROVENANCE.md` records the original
+fixtures and their historical hashes. Generated files can differ with FFmpeg,
+fonts, or saved project IDs. Use the tests to verify frame and timing behavior.
 
 ## Test
 
@@ -62,15 +63,35 @@ Keep all local projects and media outside commits.
 
 ## macOS developer handoff
 
-Read `mac/START_ON_MAC.md` and use `mac/requirements-macos.txt`. Do not install the
-Windows lock file on macOS. The preserved Mac handoff targets macOS 14 or later,
-but a current native Mac execution is still required before claiming support.
+On macOS 14 or later with standard CPython 3.14, run these commands from the
+root of the clone. The pinned Mac environment targets Intel and Apple Silicon.
+This repository setup has yet to be verified on macOS.
+
+```bash
+python3.14 -m venv .venv-mac
+.venv-mac/bin/python -m pip install --only-binary=:all: --require-hashes -r mac/requirements-macos.txt
+.venv-mac/bin/python -m pip check
+.venv-mac/bin/python run_filmcue.py
+```
+
+The fixture generator currently uses Windows fonts. To run the full source suite
+on a Mac, transfer the locally generated synthetic `demo/` files from a Windows
+checkout outside Git, then run `.venv-mac/bin/python -m pytest -q -rs`.
+`mac/START_ON_MAC.md` describes the separate maintainer handoff ZIP.
 
 ## Preview packaging
 
-`tools/package_preview.py` and the macOS handoff tools are retained for source
-reproducibility. They are maintainer-only release paths. Never commit generated
-executables, installers, archives, signing material, or bundled third-party
-binaries. A package needs a new version, dependency-license review, independent
-verification, and explicit release authorization.
+To build an unsigned local Windows preview in this checkout after the fixture
+steps above, run:
+
+```powershell
+.venv\Scripts\python.exe tools\package_preview.py --build-only --version 0.7.2
+.venv\Scripts\python.exe -m pytest -q tests\test_packaging.py
+```
+
+The output is `dist/FilmCue/FilmCue.exe`. The Windows freeze step and macOS
+handoff ZIP builder also depend on material held in the maintainer's separate
+release workspace. Keep generated packages, signing material, and bundled
+third-party binaries out of commits. Review the exact dependencies and source
+obligations before distributing any build.
 
