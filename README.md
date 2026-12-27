@@ -4,9 +4,10 @@ Film Cue is a desktop tool for composers who need to spot events against picture
 fit musical time to those events, audition tempo ideas, and hand a tempo map to a
 DAW without losing the relationship to picture.
 
-This repository is a **private staging snapshot of source version 0.7.2**. It is
-not an announcement, signed release, installer, or public download. Public
-publication and official releases remain maintainer actions.
+This repository contains the GPL-3.0-only Film Cue source. The current development
+source is **0.7.2**. Windows installer downloads and their exact corresponding
+source bundles are listed under [GitHub Releases](https://github.com/AaronWalkerMusic/FilmCue/releases).
+Check the application version on the release before installing.
 
 ## What it does
 

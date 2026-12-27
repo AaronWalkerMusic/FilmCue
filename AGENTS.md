@@ -32,5 +32,4 @@ Finish with a plain-language explanation, changed files, test results and a shor
 Run `python tools/check_repo_safety.py` before proposing a commit. Media and cue
 projects are generated locally and ignored by Git. Do not force-add them. Do not
 create tags, releases, repository visibility changes, or dependency upgrades as a
-side effect of an application patch. Source version 0.7.2 is a private staging
-snapshot until the maintainer explicitly authorizes publication.
+side effect of an application patch.

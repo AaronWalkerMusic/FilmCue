@@ -1,9 +1,8 @@
 # Build and test Film Cue 0.7.2 source
 
-The application source in this repository reports version `0.7.2`. This guide
-supersedes the older 0.6.2 developer-handoff heading that accompanied the
-preserved private preview. It does not authorize publication or packaging an
-official release.
+The application source in this repository reports version `0.7.2`. Use the
+version-specific build instructions in a release's corresponding source archive
+to reproduce its Windows installer.
 
 ## Windows development environment
 
