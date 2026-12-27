@@ -1,0 +1,60 @@
+name: Bug report
+description: Report a reproducible Film Cue problem without private media or projects
+title: "[Bug]: "
+labels: [bug, needs-triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use a synthetic example. Do not attach client footage, scores, DAW sessions, private cue projects, personal paths, credentials, or signing files.
+  - type: input
+    id: version
+    attributes:
+      label: Film Cue source version
+      placeholder: 0.7.2
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Operating system, Python version, and DAW if relevant
+    validations:
+      required: true
+  - type: textarea
+    id: musical-example
+    attributes:
+      label: Musical example
+      description: Include frame rate, picture start, cue start, hit frame/timecode, and intended musical result.
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should have happened?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal reproduction steps
+    validations:
+      required: true
+  - type: textarea
+    id: checks
+    attributes:
+      label: Checks already performed
+      description: Distinguish file inspection, synthetic tests, audible checks, and real DAW import.
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Sharing check
+      options:
+        - label: I removed private media, projects, personal paths, credentials, and signing material.
+          required: true
+

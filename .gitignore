@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+.venv-*/
+venv/
+
+# Build and release output
+build/
+dist/
+releases/
+evidence/
+*.egg-info/
+*.exe
+*.dll
+*.pyd
+*.msi
+*.dmg
+*.pkg
+*.zip
+
+# Media and cue-project fixtures must be generated locally
+*.mp4
+*.mov
+*.m4v
+*.mxf
+*.wav
+*.aif
+*.aiff
+*.mp3
+*.flac
+*.filmcue
+
+# Signing material, credentials, and local configuration
+*.pfx
+*.p12
+*.snk
+*.key
+*.pem
+*.cer
+*.crt
+.env
+.env.*
+credentials*
+secrets*
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+

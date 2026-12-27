@@ -1,0 +1,45 @@
+name: Composer workflow request
+description: Propose one concrete improvement to the scoring workflow
+title: "[Workflow]: "
+labels: [enhancement, needs-triage]
+body:
+  - type: markdown
+    attributes:
+      value: Start with what the composer does now and the exact result they need instead.
+  - type: textarea
+    id: current-workflow
+    attributes:
+      label: Current workflow
+      description: Include the DAW, frame rate, picture/cue origins, and handoff steps when relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: desired-result
+    attributes:
+      label: Desired musical result
+    validations:
+      required: true
+  - type: textarea
+    id: unchanged
+    attributes:
+      label: What must stay unchanged?
+      description: Name sync, project compatibility, export, or interface behavior that must be preserved.
+    validations:
+      required: true
+  - type: textarea
+    id: synthetic-example
+    attributes:
+      label: Synthetic acceptance example
+      description: Give concrete frames, timecodes, tempo/meter, and expected output without private content.
+    validations:
+      required: true
+  - type: dropdown
+    id: ai-assistance
+    attributes:
+      label: Was AI used to prepare this request?
+      options:
+        - "No"
+        - "Yes — I reviewed and understand the request"
+    validations:
+      required: true
+

@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.ini text eol=lf
+
+# Preserve the reviewed 0.7.2 application snapshot byte for byte.
+filmcue/*.py -text -whitespace
+run_filmcue.py -text -whitespace
