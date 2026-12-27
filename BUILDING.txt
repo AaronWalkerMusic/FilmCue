@@ -1,0 +1,52 @@
+FILM CUE 0.6.0 — SOURCE BUILD
+
+The application code in this directory is the reviewed 0.6.0 source. The
+APPLICATION_SOURCE_HASHES.json file binds its entrypoint and modules to the
+accepted application. No app functionality was changed for the free release.
+The original application is licensed under GPL version 3; see COPYING.txt
+and FILM_CUE_LICENSE.txt. Third-party dependencies retain their own terms.
+
+The accepted Windows x64 build used CPython 3.14.5 and the versions listed
+in requirements-lock.txt. Create a Python virtual environment, activate it,
+and install those dependencies. The requirements include build/test tools;
+not every listed package is shipped at runtime.
+
+  python -m venv .venv
+  .venv\Scripts\activate
+  python -m pip install -r requirements-lock.txt
+  python run_filmcue.py
+
+To run the source tests:
+
+  python -m pytest
+
+To build a directory-mode Windows application:
+
+  python tools\package_preview.py --build-only --version 0.6.0
+
+The build script documents the PyInstaller command, excluded Python modules,
+generated demo copy and removal of an accidentally collected system-ICU
+shadow. It leaves the app in dist\FilmCue. Its private-preview wording
+describes the original build workflow; the release license is supplied here.
+Do not run its historical freeze operation for a new public release: that
+operation expects internal review documents not needed to compile the app.
+
+The public Windows installer sources, packaging steps and actual third-party
+source/build materials are supplied separately. Modified builds can change
+release identities and hashes in their own packaging scripts. No original
+publisher signing credential is required to compile or run your own build.
+
+Building from source is not a promise of identical output bytes: compiler
+and packaging timestamps, environments and signing can change binary bytes.
+The supplied sources and documented dependency versions govern the build.
+
+Movie and click demos in this source tree were generated for Film Cue by the
+included tools. They do not contain the owner's private footage or music.
+
+GitHub archive: generate the demo clips locally before testing or building.
+With FFmpeg on PATH and the pinned dependencies installed, run:
+
+  python tools/make_demo.py
+  python tools/make_clicks.py
+
+Demo cue definitions reference the generated files in demo/.

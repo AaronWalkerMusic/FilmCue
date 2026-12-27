@@ -1,0 +1,21 @@
+FILM CUE — SPOTTING & TEMPO MAPS
+Application release 0.6.0; Windows installer revision 0.6.0.1
+Copyright (C) 2026 Aaron Walker
+
+Film Cue's original application and installer source is free software: you
+can redistribute it and/or modify it under the terms of the GNU General
+Public License, version 3, as published by the Free Software Foundation.
+SPDX-License-Identifier: GPL-3.0-only
+
+Film Cue is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+FOR A PARTICULAR PURPOSE. See the GNU General Public License for details.
+
+The full license is supplied in COPYING.txt. Third-party components retain
+their respective copyrights, licenses, notices and exceptions; see the
+separate third-party notices. This license does not apply to your footage,
+music, cue projects or other material merely processed using Film Cue.
+
+The Film Cue source distribution contains the original application sources,
+build scripts and licensing information. Corresponding third-party sources
+and build materials are supplied separately alongside the application source.
